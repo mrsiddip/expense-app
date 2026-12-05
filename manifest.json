@@ -3,7 +3,7 @@
   "short_name": "খরচ হিসাব",
   "description": "দৈনিক খরচ ও আয় হিসাবের ব্যক্তিগত অ্যাপ",
   "start_url": "./index.html",
-  "display": "standalone",
+  "display": "fullscreen",
   "background_color": "#4A148C",
   "theme_color": "#6A1B9A",
   "orientation": "portrait",
