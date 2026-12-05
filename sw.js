@@ -1,15 +1,29 @@
-// Minimal Service Worker - required for Chrome "Install app"
-self.addEventListener('install', function(event) {
+const CACHE_NAME = 'expense-app-v1';
+const urlsToCache = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => {
+      return cache.addAll(urlsToCache);
+    })
+  );
   self.skipWaiting();
 });
 
-self.addEventListener('activate', function(event) {
+self.addEventListener('activate', (event) => {
   event.waitUntil(clients.claim());
 });
 
-self.addEventListener('fetch', function(event) {
-  // Network first, no caching needed for now
-  event.respondWith(fetch(event.request).catch(function() {
-    return new Response('Offline');
-  }));
+self.addEventListener('fetch', (event) => {
+  event.respondWith(
+    caches.match(event.request).then((response) => {
+      return response || fetch(event.request);
+    })
+  );
 });
